@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>💖 Neon Love Game 💖</title>
+
+    <!-- Diseño general del juego -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         APLICACIÓN PRINCIPAL
+    ====================================================== -->
+
+    <div id="app">
+
+        <!-- =================================================
+             PANTALLA DE INICIO
+        ================================================== -->
+
+        <div id="login" class="screen active">
+
+            <div class="welcome-box">
+
+                <h1 class="neon title">
+                    💖 BIENVENIDA MI AMORSHITO 💖
+                </h1>
+
+                <p class="romantic-text">
+                    Este universo solo se abre para una persona...
+                    <br><br>
+                    Si eres tú, el destino te reconocerá. 💫
+                </p>
+
+                <!--
+                    Usamos una imagen que SÍ existe
+                    dentro de la estructura actual.
+                -->
+                <img
+                    src="img/bienvenida.jpg"
+                    class="welcome-img"
+                    alt="Bienvenida"
+                >
+
+                <input
+                    type="text"
+                    id="nameInput"
+                    placeholder="Escribe tu nombre completo"
+                    autocomplete="off"
+                >
+
+                <button
+                    id="enterBtn"
+                    type="button"
+                    onclick="checkName()"
+                >
+                    Entrar ❤️
+                </button>
+
+                <p id="loginMessage"></p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             JUEGO PRINCIPAL
+        ================================================== -->
+
+        <div id="game" class="screen">
+
+            <!-- Barra superior -->
+
+            <div class="top">
+
+                <div id="life">
+                    ❤️❤️❤️
+                </div>
+
+                <div id="level">
+                    Nivel 1 / 10
+                </div>
+
+            </div>
+
+
+            <!-- Pregunta -->
+
+            <div id="questionBox">
+
+                <h2 id="question"></h2>
+
+                <div id="answers"></div>
+
+            </div>
+
+
+            <!-- Mensaje romántico -->
+
+            <div id="loveMessage"></div>
+
+
+            <!-- =================================================
+                 RECOMPENSA
+                 
+                 Aquí se mostrarán:
+                 🖼️ imágenes
+                 🎬 videos
+                 💌 cartas
+                 
+                 No se crea ningún archivo nuevo.
+            ================================================== -->
+
+            <div
+                id="rewardBox"
+                class="rewardBox hidden"
+            ></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         MÚSICA DE FONDO
+         
+         La música comienza al entrar al juego.
+         scripts.js la pausará solamente durante los videos
+         y continuará después de que termine cada video.
+    ====================================================== -->
+
+    <audio
+        id="bgMusic"
+        loop
+    >
+
+        <source
+            src="music/fondo.mp3"
+            type="audio/mpeg"
+        >
+
+        Tu navegador no soporta audio.
+
+    </audio>
+
+
+    <!-- =====================================================
+         EFECTOS
+    ====================================================== -->
+
+    <div id="effects"></div>
+
+
+    <!-- =====================================================
+         JAVASCRIPT PRINCIPAL
+    ====================================================== -->
+
+    <script src="scripts.js"></script>
+
+</body>
+
+</html>

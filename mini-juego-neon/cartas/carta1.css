@@ -1,0 +1,801 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+
+/* =====================================================
+RESET
+===================================================== */
+
+    *  {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    }
+
+html,
+body {
+width: 100%;
+min-height: 100%;
+}
+
+html {
+background: #160d08;
+}
+
+body {
+min-height: 100vh;
+min-height: 100dvh;
+
+display: flex;
+justify-content: center;
+align-items: center;
+
+padding: 20px;
+
+color: #3b261b;
+
+font-family: "Cormorant Garamond", serif;
+
+overflow: hidden;
+
+transition: opacity .6s ease;
+
+background:
+    radial-gradient(
+        circle at 50% 20%,
+        rgba(183, 126, 62, .22),
+        transparent 35%
+    ),
+    linear-gradient(
+        135deg,
+        #24140c,
+        #100906 65%,
+        #050303
+    );
+
+}
+
+/* =====================================================
+LUZ DE FONDO
+===================================================== */
+
+.background-glow {
+position: fixed;
+inset: 0;
+
+pointer-events: none;
+z-index: 0;
+
+background:
+    radial-gradient(
+        ellipse at center,
+        rgba(218, 164, 87, .12),
+        transparent 55%
+    );
+
+}
+
+/* =====================================================
+CORAZONES DECORATIVOS
+===================================================== */
+
+.floating-heart {
+position: fixed;
+
+color: rgba(215, 164, 91, .35);
+
+font-family: "Cormorant Garamond", serif;
+
+pointer-events: none;
+z-index: 1;
+
+text-shadow:
+    0 0 8px rgba(211, 156, 75, .25);
+
+animation:
+    heartFloat 8s ease-in-out infinite;
+
+}
+
+.heart-1 {
+left: 7%;
+top: 18%;
+font-size: 20px;
+}
+
+.heart-2 {
+right: 8%;
+top: 24%;
+font-size: 16px;
+animation-delay: 2s;
+}
+
+.heart-3 {
+left: 10%;
+bottom: 16%;
+font-size: 15px;
+animation-delay: 3.5s;
+}
+
+.heart-4 {
+right: 11%;
+bottom: 20%;
+font-size: 19px;
+animation-delay: 5s;
+}
+
+@keyframes heartFloat {
+
+0%,
+100% {
+    transform:
+        translateY(0)
+        rotate(-5deg);
+
+    opacity: .15;
+}
+
+50% {
+    transform:
+        translateY(-18px)
+        rotate(6deg);
+
+    opacity: .4;
+}
+
+}
+
+/* =====================================================
+CONTENEDOR
+===================================================== */
+
+.letter-page {
+position: relative;
+
+width: 100%;
+height: 100vh;
+height: 100dvh;
+
+display: flex;
+justify-content: center;
+align-items: center;
+
+z-index: 2;
+
+}
+
+/* =====================================================
+CARTA / PERGAMINO
+===================================================== */
+
+.letter-card {
+position: relative;
+
+width: min(920px, 100%);
+height: min(94vh, 900px);
+height: min(94dvh, 900px);
+
+padding:
+    55px clamp(30px, 7vw, 85px);
+
+display: flex;
+flex-direction: column;
+align-items: center;
+
+overflow-y: auto;
+overflow-x: hidden;
+
+background:
+    radial-gradient(
+        ellipse at center,
+        rgba(255, 246, 216, .96),
+        rgba(226, 193, 132, .95)
+    );
+
+border: 1px solid #9d7139;
+
+box-shadow:
+    0 25px 70px rgba(0, 0, 0, .65),
+    0 0 0 7px rgba(90, 54, 25, .15),
+    0 0 0 9px rgba(205, 157, 82, .25),
+    inset 0 0 60px rgba(105, 63, 25, .16);
+
+animation:
+    parchmentAppear 1s ease;
+
+scrollbar-width: thin;
+scrollbar-color:
+    #a7793e
+    transparent;
+
+}
+
+/* =====================================================
+BORDE INTERIOR
+===================================================== */
+
+.letter-card::before {
+content: "";
+
+position: absolute;
+
+inset: 13px;
+
+border:
+    1px solid rgba(111, 72, 34, .45);
+
+pointer-events: none;
+
+box-shadow:
+    inset 0 0 20px rgba(90, 54, 25, .08);
+
+}
+
+/* Esquinas decorativas */
+
+.letter-card::after {
+content: "✦";
+
+position: absolute;
+
+top: 20px;
+right: 25px;
+
+color: rgba(132, 88, 39, .55);
+
+font-size: 18px;
+
+pointer-events: none;
+
+}
+
+@keyframes parchmentAppear {
+
+from {
+    opacity: 0;
+    transform:
+        translateY(35px)
+        scale(.97);
+}
+
+to {
+    opacity: 1;
+    transform:
+        translateY(0)
+        scale(1);
+}
+
+}
+
+/* =====================================================
+SCROLLBAR
+===================================================== */
+
+.letter-card::-webkit-scrollbar {
+width: 7px;
+}
+
+.letter-card::-webkit-scrollbar-track {
+background: transparent;
+}
+
+.letter-card::-webkit-scrollbar-thumb {
+background:
+linear-gradient(
+#b88a4c,
+#795022
+);
+
+border-radius: 20px;
+
+}
+
+/* =====================================================
+DECORACIÓN SUPERIOR
+===================================================== */
+
+.top-decoration {
+width: 100%;
+
+display: flex;
+justify-content: center;
+align-items: center;
+
+gap: 18px;
+
+margin-bottom: 25px;
+
+}
+
+.top-decoration span {
+width: min(150px, 20vw);
+
+height: 1px;
+
+background:
+    linear-gradient(
+        90deg,
+        transparent,
+        #a9783e
+    );
+
+}
+
+.top-decoration span:last-child {
+background:
+linear-gradient(
+90deg,
+#a9783e,
+transparent
+);
+}
+
+.top-decoration b {
+color: #865522;
+
+font-size: 25px;
+
+font-weight: 400;
+
+text-shadow:
+    0 1px 2px rgba(70, 40, 15, .3);
+
+animation:
+    sealPulse 3s ease-in-out infinite;
+
+}
+
+@keyframes sealPulse {
+
+0%,
+100% {
+    transform: scale(1);
+}
+
+50% {
+    transform: scale(1.08);
+}
+
+}
+
+/* =====================================================
+TÍTULO PEQUEÑO
+===================================================== */
+
+.small-title {
+color: #806033;
+
+font-family: "Cinzel", serif;
+
+font-size: 10px;
+
+letter-spacing: 5px;
+
+margin-bottom: 8px;
+
+text-transform: uppercase;
+
+}
+
+/* =====================================================
+NÚMERO
+===================================================== */
+
+.number {
+font-family: "Cinzel", serif;
+
+font-size:
+    clamp(55px, 8vw, 82px);
+
+line-height: .8;
+
+color:
+    rgba(94, 60, 29, .12);
+
+margin-bottom: 8px;
+
+text-shadow:
+    0 1px 1px rgba(255, 255, 255, .4);
+
+}
+
+/* =====================================================
+TÍTULO PRINCIPAL
+===================================================== */
+
+h1 {
+font-family: "Cinzel", serif;
+
+font-size:
+    clamp(42px, 7vw, 70px);
+
+font-weight: 500;
+
+color: #382316;
+
+text-align: center;
+
+margin-bottom: 12px;
+
+text-shadow:
+    0 1px 1px rgba(255, 255, 255, .55);
+
+}
+
+/* =====================================================
+DIVISOR
+===================================================== */
+
+.divider {
+color: #8b5c29;
+
+margin-bottom: 32px;
+
+letter-spacing: 8px;
+
+font-size: 17px;
+
+}
+
+/* =====================================================
+TEXTO
+===================================================== */
+
+.letter-text {
+width: 100%;
+max-width: 760px;
+
+color: #493225;
+
+font-size: 18px;
+
+font-weight: 500;
+
+line-height: 1.85;
+
+text-align: justify;
+
+}
+
+.letter-text p {
+margin-bottom: 25px;
+}
+
+/* =====================================================
+LETRA INICIAL
+===================================================== */
+
+.letter-text p:first-child::first-letter {
+float: left;
+
+font-family: "Cinzel", serif;
+
+font-size: 64px;
+
+line-height: .75;
+
+padding-right: 9px;
+padding-top: 5px;
+
+color: #875722;
+
+text-shadow:
+    1px 1px 0 rgba(255, 255, 255, .4);
+
+}
+
+/* =====================================================
+FRASE DESTACADA
+===================================================== */
+
+.highlight {
+position: relative;
+
+text-align: center;
+
+color: #70471e;
+
+font-family: "Cormorant Garamond", serif;
+
+font-size:
+    clamp(22px, 3vw, 29px);
+
+font-weight: 600;
+
+line-height: 1.55;
+
+margin: 35px auto;
+
+padding:
+    25px 30px;
+
+border-top:
+    1px solid rgba(128, 82, 31, .45);
+
+border-bottom:
+    1px solid rgba(128, 82, 31, .45);
+
+background:
+    rgba(255, 247, 218, .25);
+
+text-shadow:
+    0 1px 1px rgba(255, 255, 255, .5);
+
+}
+
+.highlight::before {
+content: "❦";
+
+position: absolute;
+
+left: 10px;
+top: 8px;
+
+color: rgba(126, 80, 29, .55);
+
+font-size: 17px;
+
+}
+
+.highlight::after {
+content: "❦";
+
+position: absolute;
+
+right: 10px;
+bottom: 8px;
+
+color: rgba(126, 80, 29, .55);
+
+font-size: 17px;
+
+}
+
+/* =====================================================
+FIRMA
+===================================================== */
+
+.signature {
+margin-top: 12px;
+
+display: flex;
+flex-direction: column;
+align-items: center;
+
+text-align: center;
+
+color: #76502b;
+
+font-family: "Cormorant Garamond", serif;
+
+font-size: 22px;
+
+padding-bottom: 5px;
+
+}
+
+.signature strong {
+margin-top: 3px;
+
+color: #8b5724;
+
+font-size: 29px;
+
+}
+
+/* =====================================================
+BOTÓN
+===================================================== */
+
+button {
+align-self: center;
+
+margin-top: 25px;
+margin-bottom: 10px;
+
+padding:
+    13px 38px;
+
+border:
+    1px solid #9a6b35;
+
+border-radius: 3px;
+
+background:
+    linear-gradient(
+        135deg,
+        rgba(119, 75, 30, .08),
+        rgba(255, 248, 220, .4)
+    );
+
+color: #54351e;
+
+font-family: "Cinzel", serif;
+
+font-size: 12px;
+
+letter-spacing: 1px;
+
+cursor: pointer;
+
+transition:
+    .3s ease;
+
+box-shadow:
+    0 2px 8px rgba(82, 47, 18, .12);
+
+}
+
+button:hover {
+background:
+#825326;
+
+color: #fff4d8;
+
+border-color: #6d431d;
+
+box-shadow:
+    0 5px 18px rgba(72, 39, 13, .25);
+
+transform:
+    translateY(-2px);
+
+}
+
+button:active {
+transform: scale(.97);
+}
+
+button:disabled {
+opacity: .6;
+cursor: not-allowed;
+}
+
+button span {
+margin-left: 7px;
+
+color: #9a6228;
+
+}
+
+button:hover span {
+color: #ffe6b0;
+}
+
+/* =====================================================
+CELULAR
+===================================================== */
+
+@media (max-width: 700px) {
+
+body {
+    padding: 8px;
+}
+
+.letter-page {
+    padding: 0;
+}
+
+.letter-card {
+    width: 100%;
+
+    height:
+        calc(100dvh - 16px);
+
+    padding:
+        40px 23px;
+
+    border-radius: 2px;
+}
+
+.letter-card::before {
+    inset: 9px;
+}
+
+.top-decoration span {
+    width: 55px;
+}
+
+.small-title {
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+.number {
+    font-size: 53px;
+}
+
+h1 {
+    font-size: 43px;
+}
+
+.letter-text {
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.letter-text p {
+    margin-bottom: 22px;
+}
+
+.letter-text p:first-child::first-letter {
+    font-size: 50px;
+}
+
+.highlight {
+    font-size: 21px;
+    padding: 22px 14px;
+}
+
+.signature {
+    font-size: 20px;
+}
+
+button {
+    padding:
+        12px 30px;
+}
+
+.floating-heart {
+    opacity: .12;
+}
+
+}
+
+/* =====================================================
+TELÉFONOS PEQUEÑOS
+===================================================== */
+
+@media (max-width: 400px) {
+
+body {
+    padding: 5px;
+}
+
+.letter-card {
+    height:
+        calc(100dvh - 10px);
+
+    padding:
+        34px 18px;
+}
+
+.number {
+    font-size: 48px;
+}
+
+h1 {
+    font-size: 38px;
+}
+
+.letter-text {
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.highlight {
+    font-size: 19px;
+}
+
+.signature {
+    font-size: 18px;
+}
+
+}
+
+/* =====================================================
+REDUCIR ANIMACIONES
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+.letter-card,
+.floating-heart,
+.top-decoration b {
+    animation: none !important;
+}
+
+button {
+    transition: none !important;
+}
+
+}

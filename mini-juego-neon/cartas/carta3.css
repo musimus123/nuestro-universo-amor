@@ -1,0 +1,969 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap");
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+/* =====================================================
+   CUERPO / FONDO FUTURISTA
+===================================================== */
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    overflow: hidden;
+
+    color: #ffffff;
+
+    font-family: "Poppins", sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(255, 50, 190, 0.20),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 10% 90%,
+            rgba(150, 60, 255, 0.18),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(255, 0, 140, 0.12),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #030006 0%,
+            #0b0015 45%,
+            #14001d 70%,
+            #020003 100%
+        );
+
+    transition: opacity 0.6s ease;
+}
+
+/* =====================================================
+   BRILLOS DE FONDO
+===================================================== */
+
+body::before {
+    content: "";
+
+    position: fixed;
+
+    width: 520px;
+    height: 520px;
+
+    top: -280px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    background: rgba(255, 0, 170, 0.16);
+
+    filter: blur(110px);
+
+    pointer-events: none;
+
+    animation: topGlow 6s ease-in-out infinite alternate;
+
+    z-index: 0;
+}
+
+body::after {
+    content: "";
+
+    position: fixed;
+
+    width: 400px;
+    height: 400px;
+
+    right: -180px;
+    bottom: -180px;
+
+    border-radius: 50%;
+
+    background: rgba(150, 40, 255, 0.18);
+
+    filter: blur(100px);
+
+    pointer-events: none;
+
+    animation: bottomGlow 7s ease-in-out infinite alternate;
+
+    z-index: 0;
+}
+
+@keyframes topGlow {
+    from {
+        opacity: 0.35;
+        transform: translateX(-50%) scale(1);
+    }
+
+    to {
+        opacity: 0.75;
+        transform: translateX(-50%) scale(1.2);
+    }
+}
+
+@keyframes bottomGlow {
+    from {
+        opacity: 0.30;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0.70;
+        transform: scale(1.2);
+    }
+}
+
+/* =====================================================
+   CUADRÍCULA TECNOLÓGICA
+===================================================== */
+
+body .memory-page::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 70, 190, 0.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 70, 190, 0.025) 1px,
+            transparent 1px
+        );
+
+    background-size: 45px 45px;
+
+    mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        black 25%,
+        black 75%,
+        transparent
+    );
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+/* =====================================================
+   PARTÍCULAS
+===================================================== */
+
+.neon-particles {
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: 1;
+}
+
+.neon-particles span {
+    position: absolute;
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+
+    background: #ff8bd8;
+
+    box-shadow:
+        0 0 6px #ff8bd8,
+        0 0 15px #ff2da8,
+        0 0 30px rgba(255, 45, 168, 0.7);
+
+    animation: particleFloat 6s ease-in-out infinite;
+}
+
+.neon-particles span:nth-child(1) {
+    left: 8%;
+    top: 22%;
+}
+
+.neon-particles span:nth-child(2) {
+    left: 17%;
+    top: 75%;
+    animation-delay: 1s;
+}
+
+.neon-particles span:nth-child(3) {
+    right: 10%;
+    top: 18%;
+    animation-delay: 2s;
+}
+
+.neon-particles span:nth-child(4) {
+    right: 17%;
+    bottom: 25%;
+    animation-delay: 3s;
+}
+
+.neon-particles span:nth-child(5) {
+    left: 30%;
+    top: 10%;
+    animation-delay: 1.5s;
+}
+
+.neon-particles span:nth-child(6) {
+    right: 30%;
+    bottom: 12%;
+    animation-delay: 2.5s;
+}
+
+.neon-particles span:nth-child(7) {
+    left: 6%;
+    top: 48%;
+    animation-delay: 3.5s;
+}
+
+.neon-particles span:nth-child(8) {
+    right: 7%;
+    top: 55%;
+    animation-delay: 4s;
+}
+
+@keyframes particleFloat {
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.20;
+    }
+
+    50% {
+        transform: translateY(-25px) scale(1.6);
+        opacity: 0.95;
+    }
+}
+
+/* =====================================================
+   CONTENEDOR
+===================================================== */
+
+.memory-page {
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 2;
+}
+
+/* =====================================================
+   TARJETA PRINCIPAL
+===================================================== */
+
+.memory-card {
+    position: relative;
+
+    width: min(760px, 100%);
+
+    max-height: 94vh;
+    max-height: 94dvh;
+
+    padding:
+        55px
+        clamp(28px, 7vw, 80px);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.075),
+            rgba(255, 0, 160, 0.035),
+            rgba(130, 40, 255, 0.025)
+        );
+
+    border: 1px solid rgba(255, 105, 195, 0.38);
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    box-shadow:
+        0 30px 100px rgba(0, 0, 0, 0.80),
+        0 0 25px rgba(255, 20, 160, 0.14),
+        0 0 70px rgba(180, 30, 255, 0.10),
+        inset 0 0 45px rgba(255, 100, 200, 0.025);
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: #ff4eb8 transparent;
+
+    animation: cardAppear 1s ease;
+}
+
+/* Borde interior */
+
+.memory-card::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 8px;
+
+    border:
+        1px solid rgba(255, 120, 205, 0.08);
+
+    border-radius: 24px;
+
+    pointer-events: none;
+}
+
+/* Brillo interno */
+
+.memory-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    top: -120px;
+    right: -100px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 40, 180, 0.14);
+
+    filter: blur(55px);
+
+    pointer-events: none;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform:
+            translateY(35px)
+            scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+/* =====================================================
+   SCROLLBAR
+===================================================== */
+
+.memory-card::-webkit-scrollbar {
+    width: 6px;
+}
+
+.memory-card::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.memory-card::-webkit-scrollbar-thumb {
+    background:
+        linear-gradient(
+            #ff4eb8,
+            #9b42ff
+        );
+
+    border-radius: 20px;
+}
+
+/* =====================================================
+   ICONO NEÓN
+===================================================== */
+
+.memory-icon {
+    position: relative;
+
+    width: 76px;
+    height: 76px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 20px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 90, 190, 0.20),
+            rgba(160, 50, 255, 0.08),
+            transparent 72%
+        );
+
+    border: 1px solid rgba(255, 110, 205, 0.38);
+
+    font-size: 38px;
+
+    filter:
+        drop-shadow(0 0 8px #ff4db5)
+        drop-shadow(0 0 22px rgba(255, 0, 160, 0.55));
+
+    animation: iconPulse 3s ease-in-out infinite;
+
+    z-index: 2;
+}
+
+.memory-icon::before {
+    content: "";
+
+    position: absolute;
+
+    inset: -9px;
+
+    border-radius: 50%;
+
+    border:
+        1px solid rgba(255, 90, 195, 0.14);
+
+    animation: iconRing 3s linear infinite;
+}
+
+.memory-icon::after {
+    content: "";
+
+    position: absolute;
+
+    inset: -16px;
+
+    border-radius: 50%;
+
+    border:
+        1px solid rgba(170, 70, 255, 0.08);
+
+    animation:
+        iconRing 3s linear infinite 1s;
+}
+
+@keyframes iconPulse {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+@keyframes iconRing {
+    from {
+        transform: scale(0.88);
+        opacity: 0.75;
+    }
+
+    to {
+        transform: scale(1.25);
+        opacity: 0;
+    }
+}
+
+/* =====================================================
+   TÍTULO PEQUEÑO
+===================================================== */
+
+.small-title {
+    color: #ff8dcc;
+
+    font-size: 10px;
+    font-weight: 500;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 10px;
+
+    text-transform: uppercase;
+
+    text-shadow:
+        0 0 10px rgba(255, 80, 180, 0.65);
+}
+
+/* =====================================================
+   NÚMERO
+===================================================== */
+
+.number {
+    font-family: "Cinzel", serif;
+
+    font-size:
+        clamp(58px, 9vw, 88px);
+
+    line-height: 0.8;
+
+    color:
+        rgba(255, 255, 255, 0.055);
+
+    margin-bottom: 12px;
+
+    text-shadow:
+        0 0 30px rgba(255, 40, 180, 0.22);
+}
+
+/* =====================================================
+   TÍTULO PRINCIPAL
+===================================================== */
+
+h1 {
+    font-family: "Cinzel", serif;
+
+    font-size:
+        clamp(36px, 7vw, 60px);
+
+    font-weight: 500;
+
+    color: #ffffff;
+
+    text-align: center;
+
+    margin-bottom: 16px;
+
+    text-shadow:
+        0 0 8px rgba(255, 255, 255, 0.45),
+        0 0 20px rgba(255, 70, 180, 0.60),
+        0 0 45px rgba(180, 30, 255, 0.30);
+}
+
+/* =====================================================
+   DIVISOR
+===================================================== */
+
+.divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    margin-bottom: 34px;
+
+    color: #ff72c5;
+
+    letter-spacing: 5px;
+
+    text-shadow:
+        0 0 8px #ff2da8,
+        0 0 20px rgba(255, 40, 170, 0.65);
+}
+
+/* =====================================================
+   TEXTO
+===================================================== */
+
+.text {
+    width: 100%;
+    max-width: 610px;
+
+    margin: 0 auto;
+
+    text-align: center;
+
+    color:
+        rgba(255, 255, 255, 0.84);
+
+    font-size: 15px;
+
+    font-weight: 300;
+
+    line-height: 2;
+
+    letter-spacing: 0.1px;
+}
+
+.text p {
+    margin:
+        0 auto 25px;
+}
+
+/* =====================================================
+   FRASE DESTACADA
+===================================================== */
+
+.highlight {
+    position: relative;
+
+    width: 100%;
+
+    margin:
+        38px auto;
+
+    padding:
+        28px 25px;
+
+    text-align: center;
+
+    color: #ff9bd5;
+
+    font-family: "Cinzel", serif;
+
+    font-size:
+        clamp(19px, 3vw, 25px);
+
+    line-height: 1.7;
+
+    border-top:
+        1px solid rgba(255, 90, 190, 0.30);
+
+    border-bottom:
+        1px solid rgba(255, 90, 190, 0.30);
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(255, 30, 160, 0.10),
+            transparent 72%
+        );
+
+    text-shadow:
+        0 0 12px rgba(255, 50, 180, 0.48),
+        0 0 30px rgba(180, 30, 255, 0.18);
+}
+
+.highlight::before {
+    content: "♥";
+
+    position: absolute;
+
+    top: 8px;
+    left: 10px;
+
+    color:
+        rgba(255, 100, 200, 0.55);
+
+    font-size: 12px;
+
+    text-shadow:
+        0 0 10px #ff3caf;
+}
+
+.highlight::after {
+    content: "♥";
+
+    position: absolute;
+
+    right: 10px;
+    bottom: 8px;
+
+    color:
+        rgba(255, 100, 200, 0.55);
+
+    font-size: 12px;
+
+    text-shadow:
+        0 0 10px #ff3caf;
+}
+
+/* =====================================================
+   FIRMA
+===================================================== */
+
+.signature {
+    margin-top: 5px;
+
+    color:
+        rgba(255, 255, 255, 0.58);
+
+    font-family: "Cinzel", serif;
+
+    font-size: 17px;
+
+    text-align: center;
+}
+
+.signature strong {
+    display: block;
+
+    margin-top: 8px;
+
+    color: #ff7ac8;
+
+    font-size: 26px;
+
+    text-shadow:
+        0 0 10px #ff3eae,
+        0 0 25px rgba(255, 40, 170, 0.75);
+}
+
+/* =====================================================
+   BOTÓN NEÓN
+===================================================== */
+
+button {
+    position: relative;
+
+    margin-top: 30px;
+    margin-bottom: 5px;
+
+    padding:
+        14px 40px;
+
+    border:
+        1px solid rgba(255, 100, 195, 0.72);
+
+    border-radius: 50px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255, 30, 160, 0.12),
+            rgba(160, 50, 255, 0.12)
+        );
+
+    color:
+        rgba(255, 255, 255, 0.96);
+
+    font-family:
+        "Poppins", sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 400;
+
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+
+    box-shadow:
+        0 0 12px rgba(255, 40, 170, 0.20);
+}
+
+button:hover {
+    transform:
+        translateY(-3px)
+        scale(1.04);
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255, 40, 170, 0.34),
+            rgba(150, 50, 255, 0.32)
+        );
+
+    border-color:
+        #ff8bd1;
+
+    box-shadow:
+        0 0 15px rgba(255, 50, 180, 0.60),
+        0 0 35px rgba(180, 40, 255, 0.35),
+        0 0 60px rgba(255, 30, 160, 0.15);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+button span {
+    color: #ff8dcc;
+
+    margin-left: 5px;
+
+    text-shadow:
+        0 0 10px #ff35ad;
+}
+
+/* =====================================================
+   MÓVIL
+===================================================== */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 8px;
+    }
+
+    .memory-card {
+        width: 100%;
+
+        max-height:
+            calc(100dvh - 16px);
+
+        padding:
+            42px 22px;
+
+        border-radius: 22px;
+    }
+
+    .memory-icon {
+        width: 68px;
+        height: 68px;
+
+        font-size: 32px;
+    }
+
+    .small-title {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+
+    .number {
+        font-size: 58px;
+    }
+
+    h1 {
+        font-size: 42px;
+    }
+
+    .divider {
+        margin-bottom: 28px;
+    }
+
+    .text {
+        max-width: 100%;
+
+        font-size: 14px;
+
+        line-height: 1.9;
+    }
+
+    .text p {
+        margin-bottom: 22px;
+    }
+
+    .highlight {
+        padding:
+            24px 15px;
+
+        font-size: 19px;
+    }
+
+    .signature {
+        font-size: 15px;
+    }
+
+    button {
+        padding:
+            13px 32px;
+    }
+}
+
+/* =====================================================
+   TELÉFONOS PEQUEÑOS
+===================================================== */
+
+@media (max-width: 400px) {
+
+    body {
+        padding: 5px;
+    }
+
+    .memory-card {
+        max-height:
+            calc(100dvh - 10px);
+
+        padding:
+            35px 18px;
+
+        border-radius: 18px;
+    }
+
+    .memory-icon {
+        width: 62px;
+        height: 62px;
+
+        font-size: 29px;
+    }
+
+    .number {
+        font-size: 50px;
+    }
+
+    h1 {
+        font-size: 37px;
+    }
+
+    .text {
+        font-size: 13.5px;
+        line-height: 1.85;
+    }
+
+    .highlight {
+        font-size: 18px;
+    }
+
+    .signature {
+        font-size: 14px;
+    }
+}
+
+/* =====================================================
+   REDUCIR ANIMACIONES
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body::before,
+    body::after,
+    .memory-card,
+    .memory-icon,
+    .memory-icon::before,
+    .memory-icon::after,
+    .neon-particles span {
+        animation: none !important;
+    }
+
+    button {
+        transition: none !important;
+    }
+}

@@ -1,0 +1,1931 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap');
+
+/* =====================================================
+RESET
+===================================================== */
+
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    }
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+min-height: 100vh;
+min-height: 100dvh;
+position: relative;
+overflow-x: hidden;
+
+color: #24343d;
+
+font-family: "Poppins", sans-serif;
+
+background:
+    radial-gradient(
+        circle at 50% 0%,
+        rgba(93, 211, 211, 0.20),
+        transparent 35%
+    ),
+    radial-gradient(
+        circle at 10% 80%,
+        rgba(120, 190, 210, 0.15),
+        transparent 35%
+    ),
+    linear-gradient(
+        145deg,
+        #eef8f8 0%,
+        #f8fcfc 42%,
+        #eaf5f6 100%
+    );
+
+transition: opacity 0.7s ease;
+
+}
+
+/* =====================================================
+FONDO MÉDICO
+===================================================== */
+
+.medical-bg {
+position: fixed;
+inset: 0;
+pointer-events: none;
+z-index: 0;
+
+background:
+    linear-gradient(
+        90deg,
+        transparent 49.8%,
+        rgba(75, 170, 180, 0.035) 50%,
+        transparent 50.2%
+    ),
+    linear-gradient(
+        transparent 49.8%,
+        rgba(75, 170, 180, 0.035) 50%,
+        transparent 50.2%
+    );
+
+background-size: 80px 80px;
+
+}
+
+/* =====================================================
+CRUZ MÉDICA DE FONDO
+===================================================== */
+
+.medical-bg::before,
+.medical-bg::after {
+content: "+";
+position: fixed;
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+width: 260px;
+height: 260px;
+
+color: rgba(48, 157, 164, 0.035);
+
+font-family: Arial, sans-serif;
+font-size: 260px;
+font-weight: 300;
+
+pointer-events: none;
+
+}
+
+.medical-bg::before {
+left: -100px;
+top: 8%;
+}
+
+.medical-bg::after {
+right: -100px;
+bottom: 5%;
+}
+
+/* =====================================================
+SÍMBOLOS
+===================================================== */
+
+.medical-symbols {
+position: fixed;
+inset: 0;
+
+overflow: hidden;
+pointer-events: none;
+
+z-index: 1;
+
+}
+
+.symbol {
+position: absolute;
+
+color: rgba(38, 154, 163, 0.20);
+
+font-family: "Cinzel", serif;
+
+text-shadow:
+    0 0 15px rgba(66, 181, 190, 0.18);
+
+animation: symbolFloat 7s ease-in-out infinite;
+
+}
+
+.symbol-1 {
+top: 12%;
+left: 7%;
+font-size: 28px;
+}
+
+.symbol-2 {
+top: 28%;
+right: 8%;
+font-size: 24px;
+animation-delay: 1s;
+}
+
+.symbol-3 {
+bottom: 18%;
+left: 9%;
+font-size: 20px;
+animation-delay: 2s;
+}
+
+.symbol-4 {
+top: 58%;
+right: 6%;
+font-size: 34px;
+animation-delay: 3s;
+}
+
+.symbol-5 {
+bottom: 8%;
+right: 18%;
+font-size: 22px;
+animation-delay: 4s;
+}
+
+.symbol-6 {
+top: 17%;
+left: 22%;
+font-size: 16px;
+animation-delay: 1.5s;
+}
+
+@keyframes symbolFloat {
+0%,
+100% {
+transform: translateY(0);
+opacity: 0.25;
+}
+
+50% {
+    transform: translateY(-15px);
+    opacity: 0.65;
+}
+
+}
+
+/* =====================================================
+PÁGINA
+===================================================== */
+
+.final-page {
+position: relative;
+z-index: 2;
+
+width: min(900px, 100%);
+
+margin: 0 auto;
+
+padding:
+    70px
+    25px
+    80px;
+
+text-align: center;
+
+}
+
+/* =====================================================
+ENCABEZADO
+===================================================== */
+
+.final-header {
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+
+/* =====================================================
+ICONO MÉDICO + CORAZÓN
+===================================================== */
+
+.medical-icon {
+position: relative;
+
+width: 82px;
+height: 82px;
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+margin-bottom: 22px;
+
+border:
+    1px solid
+    rgba(48, 157, 164, 0.28);
+
+border-radius: 50%;
+
+background:
+    rgba(255, 255, 255, 0.75);
+
+box-shadow:
+    0 12px 35px rgba(41, 121, 128, 0.10),
+    inset 0 0 25px rgba(77, 190, 197, 0.08);
+
+animation: iconBreath 3s ease-in-out infinite;
+
+}
+
+.medical-icon::before {
+content: "";
+
+position: absolute;
+inset: -8px;
+
+border:
+    1px solid
+    rgba(48, 157, 164, 0.10);
+
+border-radius: 50%;
+
+}
+
+.medical-icon .cross {
+position: absolute;
+
+color: #43aeb5;
+
+font-size: 38px;
+font-weight: 300;
+
+transform: translateY(-2px);
+
+}
+
+.medical-icon .heart {
+position: relative;
+
+color: #e78b9e;
+
+font-size: 18px;
+
+transform: translateY(2px);
+
+text-shadow:
+    0 2px 8px rgba(220, 100, 125, 0.25);
+
+}
+
+@keyframes iconBreath {
+0%,
+100% {
+transform: scale(1);
+}
+
+50% {
+    transform: scale(1.04);
+}
+
+}
+
+/* =====================================================
+TÍTULO PEQUEÑO
+===================================================== */
+
+.small-title {
+color: #4a9da4;
+
+font-size: 10px;
+font-weight: 500;
+
+letter-spacing: 5px;
+
+margin-bottom: 8px;
+
+text-transform: uppercase;
+
+}
+
+/* =====================================================
+INFINITO
+===================================================== */
+
+.number {
+font-family: "Cinzel", serif;
+
+font-size: clamp(80px, 12vw, 125px);
+
+line-height: 0.85;
+
+color: rgba(42, 112, 120, 0.07);
+
+margin-bottom: 8px;
+
+text-shadow:
+    0 0 35px rgba(55, 164, 172, 0.12);
+
+}
+
+/* =====================================================
+TÍTULO
+===================================================== */
+
+h1 {
+font-family: "Cinzel", serif;
+
+font-size:
+    clamp(40px, 8vw, 72px);
+
+font-weight: 500;
+
+color: #29444b;
+
+text-shadow:
+    0 5px 25px rgba(55, 130, 138, 0.12);
+
+}
+
+/* =====================================================
+DIVISOR
+===================================================== */
+
+.divider {
+width: min(500px, 90%);
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+gap: 16px;
+
+margin: 25px 0 15px;
+
+}
+
+.divider span {
+flex: 1;
+
+height: 1px;
+
+background:
+    linear-gradient(
+        90deg,
+        transparent,
+        rgba(65, 157, 164, 0.35)
+    );
+
+}
+
+.divider span:last-child {
+background:
+linear-gradient(
+90deg,
+rgba(65, 157, 164, 0.35),
+transparent
+);
+}
+
+.divider b {
+color: #df879b;
+
+font-size: 18px;
+font-weight: 400;
+
+}
+
+/* =====================================================
+SUBTÍTULO
+===================================================== */
+
+.subtitle {
+max-width: 600px;
+
+margin-bottom: 35px;
+
+color: #70848a;
+
+font-size: 14px;
+font-weight: 300;
+
+line-height: 1.8;
+
+}
+
+/* =====================================================
+CARTA
+===================================================== */
+
+.final-card {
+position: relative;
+
+width: 100%;
+
+padding:
+    55px
+    clamp(25px, 7vw, 75px);
+
+border:
+    1px solid
+    rgba(70, 157, 165, 0.25);
+
+border-radius: 22px;
+
+background:
+    linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.92),
+        rgba(245, 252, 252, 0.82)
+    );
+
+box-shadow:
+    0 25px 70px rgba(42, 92, 100, 0.10),
+    0 4px 20px rgba(42, 92, 100, 0.05),
+    inset 0 0 45px rgba(75, 180, 185, 0.025);
+
+backdrop-filter: blur(15px);
+-webkit-backdrop-filter: blur(15px);
+
+text-align: center;
+
+line-height: 1.95;
+
+color: #596b71;
+
+animation: finalAppear 1.2s ease;
+
+}
+
+.final-card::before {
+content: "";
+
+position: absolute;
+
+inset: 8px;
+
+border:
+    1px solid
+    rgba(72, 160, 167, 0.08);
+
+border-radius: 17px;
+
+pointer-events: none;
+
+}
+
+@keyframes finalAppear {
+from {
+opacity: 0;
+transform: translateY(35px);
+}
+
+to {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+}
+
+/* =====================================================
+ETIQUETA
+===================================================== */
+
+.card-label {
+display: flex;
+align-items: center;
+justify-content: center;
+
+gap: 12px;
+
+margin-bottom: 35px;
+
+color: #5ca5aa;
+
+font-size: 9px;
+font-weight: 500;
+
+letter-spacing: 4px;
+
+}
+
+.label-line {
+width: 55px;
+height: 1px;
+
+background:
+    rgba(82, 163, 169, 0.30);
+
+}
+
+/* =====================================================
+PÁRRAFOS
+===================================================== */
+
+.final-card p {
+max-width: 650px;
+
+margin:
+    0 auto
+    25px;
+
+font-size: 15px;
+font-weight: 300;
+
+}
+
+/* =====================================================
+APERTURA
+===================================================== */
+
+.opening {
+font-family: "Cinzel", serif;
+
+color: #3e646b;
+
+font-size: 22px !important;
+
+}
+
+/* =====================================================
+IMPORTANTE
+===================================================== */
+
+.important {
+color: #d47d92;
+
+font-size: 20px !important;
+
+font-family: "Cinzel", serif;
+
+text-shadow:
+    0 4px 15px rgba(205, 105, 130, 0.12);
+
+}
+
+/* =====================================================
+DIVISOR MÉDICO
+===================================================== */
+
+.medical-divider {
+display: flex;
+align-items: center;
+justify-content: center;
+
+gap: 12px;
+
+margin: 38px auto;
+
+max-width: 360px;
+
+}
+
+.medical-divider span {
+color: #58aeb5;
+
+
+font-size: 14px;
+
+}
+
+.medical-divider i {
+width: 55px;
+height: 1px;
+
+background:
+    rgba(78, 162, 169, 0.25);
+
+}
+
+/* =====================================================
+NOTA MÉDICA
+===================================================== */
+
+.doctor-note {
+position: relative;
+
+max-width: 590px;
+
+margin: 42px auto;
+
+padding: 25px 30px;
+
+text-align: left;
+
+background:
+    #f4fafa;
+
+border:
+    1px solid
+    rgba(76, 158, 166, 0.20);
+
+border-left:
+    3px solid
+    #65b4ba;
+
+box-shadow:
+    0 8px 25px rgba(53, 118, 125, 0.06);
+
+}
+
+.note-header {
+display: flex;
+align-items: center;
+
+gap: 10px;
+
+margin-bottom: 18px;
+
+color: #4e999f;
+
+font-size: 9px;
+font-weight: 500;
+
+letter-spacing: 3px;
+
+}
+
+.note-cross {
+font-size: 18px;
+color: #54aab1;
+}
+
+.doctor-note p {
+margin:
+0 0
+12px;
+
+font-size: 13px;
+
+line-height: 1.7;
+
+}
+
+.doctor-note p:last-child {
+margin-bottom: 0;
+}
+
+.doctor-note strong {
+color: #4d6f75;
+font-weight: 500;
+}
+
+/* =====================================================
+FRASE DESTACADA
+===================================================== */
+
+.highlight {
+position: relative;
+
+margin:
+    42px
+    auto !important;
+
+padding:
+    25px
+    20px;
+
+border-top:
+    1px solid
+    rgba(76, 158, 166, 0.25);
+
+border-bottom:
+    1px solid
+    rgba(76, 158, 166, 0.25);
+
+color: #4c9299;
+
+font-family: "Cinzel", serif;
+
+font-size: 23px !important;
+
+line-height: 1.7 !important;
+
+background:
+    linear-gradient(
+        90deg,
+        transparent,
+        rgba(90, 180, 185, 0.055),
+        transparent
+    );
+
+}
+
+/* =====================================================
+LATIDO
+===================================================== */
+
+.heartbeat {
+display: flex;
+align-items: center;
+justify-content: center;
+
+gap: 14px;
+
+margin: 42px auto;
+
+color: #dd8297;
+
+}
+
+.heartbeat > span {
+font-size: 16px;
+}
+
+.heartbeat-line {
+position: relative;
+
+width: 150px;
+height: 25px;
+
+}
+
+.heartbeat-line::before {
+content: "";
+
+position: absolute;
+
+left: 0;
+right: 0;
+top: 50%;
+
+height: 1px;
+
+background:
+    rgba(77, 158, 166, 0.25);
+
+}
+
+.heartbeat-line i {
+position: absolute;
+
+width: 5px;
+height: 5px;
+
+border-radius: 50%;
+
+background: #5bb0b7;
+
+top: 50%;
+
+transform: translateY(-50%);
+
+animation: heartbeatDot 2.5s ease-in-out infinite;
+
+}
+
+.heartbeat-line i:nth-child(1) {
+left: 35%;
+}
+
+.heartbeat-line i:nth-child(2) {
+left: 50%;
+
+width: 8px;
+height: 8px;
+
+background: #df8297;
+
+animation-delay: .15s;
+
+}
+
+.heartbeat-line i:nth-child(3) {
+left: 65%;
+
+animation-delay: .3s;
+
+}
+
+@keyframes heartbeatDot {
+0%,
+100% {
+opacity: 0.35;
+transform:
+translateY(-50%)
+scale(1);
+}
+
+50% {
+    opacity: 1;
+    transform:
+        translateY(-50%)
+        scale(1.8);
+}
+
+}
+
+/* =====================================================
+TE ELIJO
+===================================================== */
+
+.final-love {
+margin:
+45px
+auto !important;
+
+font-family: "Cinzel", serif;
+
+font-size:
+    clamp(28px, 6vw, 45px) !important;
+
+font-weight: 500;
+
+color: #d97790;
+
+text-shadow:
+    0 5px 20px rgba(210, 105, 130, 0.15);
+
+}
+
+/* =====================================================
+GRACIAS
+===================================================== */
+
+.big-thanks {
+margin:
+38px
+auto !important;
+
+font-family: "Cinzel", serif;
+
+font-size: 25px !important;
+
+color: #477e85;
+
+}
+
+/* =====================================================
+TE AMO
+===================================================== */
+
+.love-you {
+font-family: "Cinzel", serif;
+
+font-size: 21px !important;
+
+color: #3d6067;
+
+}
+
+/* =====================================================
+FIRMA
+===================================================== */
+
+.signature {
+margin-top: 45px;
+padding-top: 25px;
+
+border-top:
+    1px solid
+    rgba(75, 151, 158, 0.12);
+
+color: #829398;
+
+font-family: "Cinzel", serif;
+
+line-height: 2;
+
+}
+
+.signature strong {
+display: block;
+
+margin-top: 5px;
+
+color: #d47c91;
+
+font-size: 18px;
+
+text-shadow:
+    0 4px 15px rgba(210, 100, 125, 0.15);
+
+}
+
+/* =====================================================
+BOTÓN
+===================================================== */
+
+.restart-button {
+position: relative;
+
+margin-top: 32px;
+
+padding:
+    14px
+    35px;
+
+border:
+    1px solid
+    rgba(76, 158, 166, 0.45);
+
+border-radius: 50px;
+
+background:
+    rgba(255, 255, 255, 0.70);
+
+color: #4d7e84;
+
+font-family: "Poppins", sans-serif;
+
+font-size: 13px;
+font-weight: 400;
+
+cursor: pointer;
+
+box-shadow:
+    0 8px 25px rgba(53, 118, 125, 0.08);
+
+transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+
+}
+
+.restart-button span {
+margin-left: 7px;
+
+color: #d57e93;
+
+}
+
+.restart-button:hover {
+transform:
+translateY(-3px);
+
+background:
+    #55aab1;
+
+color: #ffffff;
+
+border-color:
+    #55aab1;
+
+box-shadow:
+    0 10px 30px rgba(67, 157, 165, 0.25);
+
+}
+
+.restart-button:hover span {
+color: #ffffff;
+}
+
+.restart-button:active {
+transform:
+translateY(0)
+scale(0.98);
+}
+
+.restart-button:disabled {
+opacity: 0.6;
+cursor: not-allowed;
+}
+
+/* =====================================================
+TABLET
+===================================================== */
+
+@media (max-width: 700px) {
+
+.final-page {
+    padding:
+        50px
+        15px
+        65px;
+}
+
+.final-card {
+    padding:
+        42px
+        24px;
+    border-radius: 20px;
+}
+
+.final-card p {
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.important {
+    font-size: 18px !important;
+}
+
+.highlight {
+    font-size: 20px !important;
+    padding: 22px 15px;
+}
+
+.doctor-note {
+    padding:
+        22px
+        20px;
+}
+
+.symbol-1,
+.symbol-6 {
+    display: none;
+}
+
+}
+
+/* =====================================================
+TELÉFONOS PEQUEÑOS
+===================================================== */
+
+@media (max-width: 400px) {
+
+.final-page {
+    padding:
+        40px
+        10px
+        55px;
+}
+
+.medical-icon {
+    width: 70px;
+    height: 70px;
+}
+
+.number {
+    font-size: 72px;
+}
+
+h1 {
+    font-size: 38px;
+}
+
+.subtitle {
+    font-size: 13px;
+}
+
+.final-card {
+    padding:
+        35px
+        19px;
+}
+
+.final-card p {
+    font-size: 13.5px;
+    line-height: 1.85;
+}
+
+.opening {
+    font-size: 19px !important;
+}
+
+.important {
+    font-size: 17px !important;
+}
+
+.highlight {
+    font-size: 18px !important;
+}
+
+.big-thanks {
+    font-size: 21px !important;
+}
+
+.love-you {
+    font-size: 18px !important;
+}
+
+.doctor-note {
+    padding:
+        20px 16px;
+}
+
+.doctor-note p {
+    font-size: 12.5px;
+}
+
+.restart-button {
+    padding:
+        13px
+        27px;
+}
+
+}
+
+/* =====================================================
+MENOS ANIMACIONES
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+.medical-icon,
+.symbol,
+.final-card,
+.heartbeat-line i {
+    animation: none !important;
+}
+
+html {
+    scroll-behavior: auto;
+}
+
+.restart-button {
+    transition: none !important;
+}
+
+}
+/* =====================================================
+MONITOR DE SIGNOS VITALES
+===================================================== */
+
+.vital-monitor {
+    width: min(620px, 94%);
+    margin: 8px auto 38px;
+    padding: 14px 16px 15px;
+    
+    border: 1px solid rgba(65, 155, 164, 0.22);
+    border-radius: 14px;
+    
+    background:
+        linear-gradient(
+            145deg,
+            rgba(240, 250, 250, 0.88),
+            rgba(225, 244, 245, 0.62)
+        );
+    
+    box-shadow:
+        0 10px 35px rgba(45, 120, 128, 0.07),
+        inset 0 0 25px rgba(65, 175, 180, 0.035);
+    
+    text-align: left;
+    overflow: hidden;
+    
+    }
+    
+    .monitor-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    
+    margin-bottom: 10px;
+    
+    color: #679196;
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    
+    }
+    
+    .monitor-status {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #66b7ad;
+    
+    box-shadow:
+        0 0 8px rgba(70, 180, 160, 0.7);
+    
+    animation: monitorPulse 1.5s ease-in-out infinite;
+    
+    }
+    
+    .monitor-live {
+    margin-left: auto;
+    color: #7eaaa5;
+    font-size: 7px;
+    letter-spacing: 1px;
+    }
+    
+    .ecg-screen {
+    position: relative;
+    height: 75px;
+    overflow: hidden;
+    
+    border-radius: 8px;
+    
+    background:
+        linear-gradient(
+            rgba(70, 165, 170, 0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(70, 165, 170, 0.035) 1px,
+            transparent 1px
+        ),
+        rgba(238, 249, 249, 0.55);
+    
+    background-size: 15px 15px;
+    
+    border:
+        1px solid
+        rgba(74, 158, 165, 0.10);
+    
+    }
+    
+    .ecg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    
+    width: 200%;
+    height: 100%;
+    
+    fill: none;
+    
+    stroke: #63aeb3;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    
+    filter:
+        drop-shadow(
+            0 0 3px
+            rgba(70, 170, 175, 0.25)
+        );
+    
+    animation: ecgMove 4s linear infinite;
+    
+    }
+    
+    .vital-values {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    
+    margin-top: 12px;
+    
+    }
+    
+    .vital-item {
+    min-width: 95px;
+    
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    
+    text-align: center;
+    
+    }
+    
+    .vital-label {
+    color: #7b999d;
+    font-size: 7px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    }
+    
+    .vital-item strong {
+    color: #477f85;
+    font-family: "Cinzel", serif;
+    font-size: 17px;
+    font-weight: 500;
+    }
+    
+    .vital-item strong small {
+    font-family: "Poppins", sans-serif;
+    color: #8ca3a6;
+    font-size: 7px;
+    font-weight: 400;
+    }
+    
+    .vital-item .normal {
+    color: #72a69e;
+    font-family: "Poppins", sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    }
+    
+    /* Animación del electrocardiograma */
+    
+    @keyframes ecgMove {
+    from {
+    transform: translateX(0);
+    }
+    
+    to {
+        transform: translateX(-50%);
+    }
+    
+    }
+    
+    @keyframes monitorPulse {
+    0%,
+    100% {
+    opacity: 0.45;
+    transform: scale(0.85);
+    }
+    
+    50% {
+        opacity: 1;
+        transform: scale(1.25);
+    }
+    
+    }
+    
+    /* Adaptación para móviles */
+    
+    @media (max-width: 500px) {
+    
+    .vital-monitor {
+        width: 96%;
+        padding: 12px;
+        margin-bottom: 30px;
+    }
+    
+    .ecg-screen {
+        height: 65px;
+    }
+    
+    .vital-values {
+        gap: 10px;
+    }
+    
+    .vital-item {
+        min-width: 80px;
+    }
+    
+    .vital-item strong {
+        font-size: 15px;
+    }
+    
+    .vital-label {
+        font-size: 6.5px;
+    }
+    
+    }
+    
+    /* Respeta usuarios que prefieren menos movimiento */
+    
+    @media (prefers-reduced-motion: reduce) {
+    
+    .ecg,
+    .monitor-status {
+        animation: none !important;
+    }
+    
+    }
+    /* =====================================================
+MONITOR MÉDICO DENTRO DE LA CARTA
+===================================================== */
+
+.medical-monitor-card {
+    position: relative;
+    
+    width: min(590px, 100%);
+    margin: 42px auto;
+    
+    padding: 18px 20px 17px;
+    
+    border: 1px solid rgba(74, 158, 166, 0.18);
+    border-radius: 13px;
+    
+    background:
+        linear-gradient(
+            145deg,
+            rgba(239, 249, 249, 0.88),
+            rgba(248, 252, 252, 0.70)
+        );
+    
+    box-shadow:
+        0 8px 25px rgba(53, 118, 125, 0.055),
+        inset 0 0 25px rgba(75, 180, 185, 0.025);
+    
+    overflow: hidden;
+    
+    }
+    
+    /* Pequeña línea decorativa superior */
+    
+    .medical-monitor-card::before {
+    content: "";
+    
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    
+    height: 1px;
+    
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(83, 168, 174, 0.35),
+            transparent
+        );
+    
+    }
+    
+    .medical-monitor-top {
+    display: flex;
+    align-items: center;
+    
+    margin-bottom: 10px;
+    
+    color: #719094;
+    
+    font-size: 8px;
+    font-weight: 500;
+    
+    letter-spacing: 2px;
+    
+    }
+    
+    .monitor-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    }
+    
+    .monitor-dot {
+    width: 6px;
+    height: 6px;
+    
+    border-radius: 50%;
+    
+    background: #72aaa3;
+    
+    box-shadow:
+        0 0 7px rgba(76, 170, 155, 0.5);
+    
+    animation: medicalMonitorPulse 1.6s ease-in-out infinite;
+    
+    }
+    
+    .monitor-live {
+    margin-left: auto;
+    
+    color: #8aa7a5;
+    
+    font-size: 7px;
+    letter-spacing: 1px;
+    
+    }
+    
+    /* Pantalla ECG */
+    
+    .medical-ecg {
+    position: relative;
+    
+    width: 100%;
+    height: 70px;
+    
+    overflow: hidden;
+    
+    border-radius: 7px;
+    
+    border: 1px solid rgba(70, 155, 163, 0.09);
+    
+    background:
+        linear-gradient(
+            rgba(74, 158, 166, 0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(74, 158, 166, 0.035) 1px,
+            transparent 1px
+        ),
+        rgba(235, 247, 247, 0.58);
+    
+    background-size: 14px 14px;
+    
+    }
+    
+    .medical-ecg svg {
+    position: absolute;
+    
+    top: 0;
+    left: 0;
+    
+    width: 200%;
+    height: 100%;
+    
+    fill: none;
+    
+    stroke: #65aeb3;
+    
+    stroke-width: 2;
+    
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    
+    filter:
+        drop-shadow(
+            0 0 3px
+            rgba(70, 170, 175, 0.20)
+        );
+    
+    animation:
+        medicalECGMove
+        4s
+        linear
+        infinite;
+    
+    }
+    
+    /* Valores */
+    
+    .medical-vitals {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    gap: 40px;
+    
+    margin-top: 12px;
+    
+    }
+    
+    .vital {
+    display: flex;
+    flex-direction: column;
+    
+    align-items: center;
+    
+    gap: 3px;
+    
+    }
+    
+    .vital span {
+    color: #829b9e;
+    
+    font-size: 7px;
+    font-weight: 500;
+    
+    letter-spacing: 1.3px;
+    
+    }
+    
+    .vital strong {
+    color: #4d8086;
+    
+    font-family: "Cinzel", serif;
+    
+    font-size: 16px;
+    font-weight: 500;
+    
+    }
+    
+    .vital strong small {
+    color: #91a5a8;
+    
+    font-family: "Poppins", sans-serif;
+    
+    font-size: 7px;
+    font-weight: 400;
+    
+    }
+    
+    .vital .stable {
+    color: #79a69e;
+    
+    font-family: "Poppins", sans-serif;
+    
+    font-size: 9px;
+    
+    letter-spacing: 1px;
+    
+    }
+    
+    /* Animación ECG */
+    
+    @keyframes medicalECGMove {
+    
+    from {
+        transform: translateX(0);
+    }
+    
+    to {
+        transform: translateX(-50%);
+    }
+    
+    }
+    
+    /* Pulso del indicador */
+    
+    @keyframes medicalMonitorPulse {
+    
+    0%,
+    100% {
+        opacity: 0.45;
+        transform: scale(0.85);
+    }
+    
+    50% {
+        opacity: 1;
+        transform: scale(1.25);
+    }
+    
+    }
+    
+    /* Móvil */
+    
+    @media (max-width: 500px) {
+    
+    .medical-monitor-card {
+        padding: 15px 12px;
+        margin: 35px auto;
+    }
+    
+    .medical-ecg {
+        height: 62px;
+    }
+    
+    .medical-vitals {
+        gap: 18px;
+    }
+    
+    .vital span {
+        font-size: 6px;
+    }
+    
+    .vital strong {
+        font-size: 14px;
+    }
+    
+    .vital .stable {
+        font-size: 8px;
+    }
+    
+    }
+    
+    /* Menos movimiento */
+    
+    @media (prefers-reduced-motion: reduce) {
+    
+    .medical-ecg svg,
+    .monitor-dot {
+        animation: none !important;
+    }
+    
+    }
+    /* =====================================================
+FICHA CLÍNICA ROMÁNTICA
+===================================================== */
+
+.romantic-clinical-card {
+    position: relative;
+    width: min(590px, 100%);
+    margin: 42px auto;
+    padding: 26px 28px 22px;
+    
+    border: 1px solid rgba(76, 158, 166, 0.22);
+    border-radius: 16px;
+    
+    background:
+        linear-gradient(
+            145deg,
+            rgba(244, 251, 251, 0.92),
+            rgba(235, 247, 248, 0.72)
+        );
+    
+    box-shadow:
+        0 12px 35px rgba(53, 118, 125, 0.07),
+        inset 0 0 30px rgba(75, 180, 185, 0.025);
+    
+    text-align: left;
+    overflow: hidden;
+    
+    }
+    
+    /* Detalle superior */
+    
+    .romantic-clinical-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(82, 166, 173, 0.45),
+            transparent
+        );
+    
+    }
+    
+    /* Encabezado */
+    
+    .clinical-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    }
+    
+    .clinical-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    width: 34px;
+    height: 34px;
+    
+    border: 1px solid rgba(76, 158, 166, 0.20);
+    border-radius: 50%;
+    
+    color: #55aab1;
+    font-size: 17px;
+    
+    background: rgba(255, 255, 255, 0.65);
+    
+    }
+    
+    .clinical-label {
+    display: block;
+    
+    color: #72a0a4;
+    font-size: 7px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    
+    }
+    
+    .clinical-header h2 {
+    margin-top: 3px;
+    
+    color: #486f75;
+    font-family: "Cinzel", serif;
+    font-size: 17px;
+    font-weight: 500;
+    
+    }
+    
+    .clinical-heart {
+    margin-left: auto;
+    
+    color: #d98297;
+    font-family: "Cinzel", serif;
+    font-size: 27px;
+    
+    text-shadow:
+        0 3px 12px rgba(210, 105, 130, 0.18);
+    
+    }
+    
+    /* Línea */
+    
+    .clinical-line {
+    width: 100%;
+    height: 1px;
+    margin: 18px 0;
+    
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(76, 158, 166, 0.20),
+            transparent
+        );
+    
+    }
+    
+    /* Datos */
+    
+    .clinical-data {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    }
+    
+    .clinical-item {
+    padding: 13px 14px;
+    
+    border: 1px solid rgba(76, 158, 166, 0.12);
+    border-radius: 9px;
+    
+    background: rgba(255, 255, 255, 0.42);
+    
+    }
+    
+    .clinical-item span {
+    display: block;
+    margin-bottom: 5px;
+    
+    color: #78a0a4;
+    font-size: 7px;
+    font-weight: 500;
+    letter-spacing: 1.8px;
+    
+    }
+    
+    .clinical-item strong {
+    display: block;
+    
+    color: #4c7076;
+    font-family: "Poppins", sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.6;
+    
+    }
+    
+    .clinical-full {
+    grid-column: 1 / -1;
+    text-align: center;
+    }
+    
+    .clinical-full span {
+    color: #d08195;
+    }
+    
+    .romantic-diagnosis {
+    color: #d4778d !important;
+    font-family: "Cinzel", serif !important;
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+    
+    text-shadow:
+        0 3px 12px rgba(210, 105, 130, 0.10);
+    
+    }
+    
+    /* Pie de ficha */
+    
+    .clinical-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    
+    margin-top: 19px;
+    padding-top: 15px;
+    
+    border-top: 1px solid rgba(76, 158, 166, 0.12);
+    
+    color: #8aa1a4;
+    font-size: 7px;
+    letter-spacing: 1px;
+    
+    }
+    
+    .clinical-footer b {
+    color: #d47d92;
+    font-family: "Cinzel", serif;
+    font-size: 18px;
+    font-weight: 400;
+    }
+    
+    /* Móvil */
+    
+    @media (max-width: 500px) {
+    
+    .romantic-clinical-card {
+        padding: 22px 16px 18px;
+        margin: 35px auto;
+    }
+    
+    .clinical-data {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .clinical-full {
+        grid-column: auto;
+    }
+    
+    .clinical-header h2 {
+        font-size: 15px;
+    }
+    
+    .clinical-item strong {
+        font-size: 10.5px;
+    }
+    
+    .clinical-footer {
+        gap: 7px;
+        font-size: 6px;
+    }
+
+    
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+    
+    .romantic-clinical-card {
+        animation: none !important;
+    }
+    
+    }
+    
